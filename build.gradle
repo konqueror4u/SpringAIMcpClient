@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'org.vis'
+version = '0.0.1-SNAPSHOT'
+description = 'MCPClient'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(26)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    set('springAiVersion', "2.0.0-M4")
+}
+
+dependencies {
+    implementation platform("org.springframework.ai:spring-ai-bom:2.0.0-M4")
+    // Source: https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-starter-mcp-client-webflux
+    implementation("org.springframework.ai:spring-ai-starter-mcp-client-webflux:2.0.0-M4")
+    // Reactive Web Support
+    implementation "org.springframework.boot:spring-boot-starter-webflux"
+    implementation 'tools.jackson.core:jackson-databind'
+    implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
+    implementation 'org.springframework.boot:spring-boot-configuration-processor'
+    // Source: https://mvnrepository.com/artifact/org.springframework.ai/spring-ai-starter-mcp-client-webflux
+    implementation("org.springframework.ai:spring-ai-starter-mcp-client-webflux:2.0.0-M4")
+    testImplementation 'org.springframework.boot:spring-boot-starter-webflux-test'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    //runtimeOnly 'org.springframework.boot:spring-boot-docker-compose'
+    runtimeOnly "io.netty:netty-resolver-dns-native-macos:4.2.12.Final:osx-aarch_64"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.ai:spring-ai-bom:${springAiVersion}"
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

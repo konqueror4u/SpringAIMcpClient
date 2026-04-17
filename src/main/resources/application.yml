@@ -1,0 +1,23 @@
+
+spring:
+  application:
+    name: MCPClient
+
+  ai:
+    ollama:
+      chat:
+        model: llama3.2
+        options:
+          model: llama3.2:3b
+          temperature: 0.1
+    mcp:
+      client:
+        request-timeout: 60s
+        type: ASYNC
+        streamable-http:
+          connections:
+            vis-mcp-server:
+              url: http://localhost:9060
+              endpoint: /mcp
+server:
+  port: 9040
